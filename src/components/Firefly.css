@@ -1,0 +1,47 @@
+.station-fireflies {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.station-firefly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.station-firefly svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  image-rendering: pixelated;
+}
+
+.station-firefly-glow {
+  animation: station-firefly-pulse 1100ms steps(3, end) var(--fly-phase, 0ms) infinite alternate;
+}
+
+.station-firefly-wings {
+  transform-origin: 10px 8px;
+  animation: station-firefly-flutter 420ms steps(2, end) var(--fly-phase, 0ms) infinite;
+}
+
+@keyframes station-firefly-pulse {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+@keyframes station-firefly-flutter {
+  50% { transform: scaleY(.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .station-fireflies { display: none; }
+  .station-firefly-glow, .station-firefly-wings { animation: none; }
+}

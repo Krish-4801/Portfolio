@@ -1,0 +1,28 @@
+.station-save-effect {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background: #160e27;
+  opacity: 0;
+  animation: station-save-blink var(--save-effect-duration, 600ms) steps(1, end) both;
+}
+
+/* Hold each level until the next keyframe for two abrupt, unequal blinks. */
+@keyframes station-save-blink {
+  0% { opacity: .75; }
+  40% { opacity: 0; }
+  57% { opacity: .75; }
+  82%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .station-save-effect {
+    animation: none;
+    opacity: .45;
+  }
+}
+
+@media (forced-colors: active) {
+  .station-save-effect { display: none; }
+}
